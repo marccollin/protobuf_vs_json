@@ -52,6 +52,11 @@ public class ProvisionMessageBenchmark {
           time(() -> json.readValue(jsonBytes, ProvisionData.class)));
       row("serialize (message only)",
           time(() -> message.toByteArray()), time(() -> json.writeValueAsBytes(data)));
+      // Fair end-to-end case: each side builds its own structure from the same raw values,
+      // then encodes it (protobuf: builder -> bytes, json: plain object -> bytes).
+      row("build + serialize (raw values)",
+          time(() -> ProvisionProtoMapper.sampleProto(pairs).toByteArray()),
+          time(() -> json.writeValueAsBytes(ProvisionData.sample(pairs))));
       row("deserialize (message only)",
           time(() -> ProvisionRequest.parseFrom(protoBytes)),
           time(() -> json.readValue(jsonBytes, ProvisionData.class)));

@@ -70,6 +70,57 @@ public class ProvisionProtoMapper {
     return msg.build();
   }
 
+  /** Same values as ProvisionData.sample(pairs), set directly on the generated builders. */
+  public static ProvisionRequest sampleProto(int pairs) {
+    ProvisionRequest.Builder msg = ProvisionRequest.newBuilder()
+        .setRequestHash("1234_0123456789ABCDEF0123456789ABCDEF")
+        .setAction(ProvisionRequest.Action.PROVISION)
+        .setMessageVersion(ProvisionRequest.Version.V0)
+        .putExtraParams("display.name", "ASSET01 Acme Platform_1.0 ");
+
+    for (int i = 0; i < pairs; i++) {
+      msg.addEquipments(Equipment.newBuilder()
+          .setEquipmentType("AUTH")
+          .setAuthNode(AuthNode.newBuilder()
+              .setAssetCode("ASSET01")
+              .setAuthProfile("profile-gold")
+              .setAuthServiceId("auth-service-42")
+              .setSubscriberId(100200300400500L + i)
+              .setIpAddress("10.20.30." + (i % 250))
+              .setEnvironmentName("production")
+              .putExtraParams("auth.node", "auth-" + i)));
+
+      msg.addEquipments(Equipment.newBuilder()
+          .setEquipmentType("GATEWAY")
+          .setGatewayNode(GatewayNode.newBuilder()
+              .putRouteMaps(1, 10).putRouteMaps(2, 20).putRouteMaps(3, 30)
+              .putGatewayParams("param1", "value1")
+              .putGatewayParams("param2", "value2")
+              .setAssetPrefix("A")
+              .setPackageSerial(100000 + i)
+              .setAssetCode("ASSET01")
+              .setOwnerCode("OWNER01")
+              .setSerialNo("SN-445566")
+              .setRegistration("REG-A1B2")
+              .setCountryCode("CA")
+              .setAssetTypeCode("TYPE-X")
+              .addQosIds(1).addQosIds(2).addQosIds(3)
+              .addRouteIds(11).addRouteIds(12)
+              .setPrimaryNumber(555000123456L + i)
+              .setCardId(8900000000000000000L + i)
+              .setCardModule("CARD-MODULE-A")
+              .setSubscriberId(100200300400500L + i)
+              .setAuthServiceId(42)
+              .setBillingStatus("ACTIVE")
+              .setCustomerId("CUST-998877")
+              .setAccountRef("ACCT-0001")
+              .setRatePlan(7)
+              .setReseller("PARTNER-X")
+              .putExtraParams("gateway.node", "gw-" + i)));
+    }
+    return msg.build();
+  }
+
   public ProvisionData fromProto(ProvisionRequest m) {
     ProvisionData d = new ProvisionData();
     d.requestHash = m.getRequestHash();
