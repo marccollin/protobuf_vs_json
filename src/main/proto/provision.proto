@@ -1,0 +1,67 @@
+syntax = "proto3";
+package demo;
+
+option java_multiple_files = true;
+option java_package = "bench.proto";
+
+message ProvisionRequest {
+
+  enum Action {
+    PROVISION = 0;
+    UPDATE = 1;
+    DEPROVISION = 2;
+  }
+
+  enum Version {
+    V0 = 0;
+  }
+
+  message Equipment {
+
+    message AuthNode {
+      string asset_code = 1;
+      string auth_profile = 2;
+      string auth_service_id = 3;
+      int64 subscriber_id = 4;
+      string ip_address = 5;
+      string environment_name = 6;
+      map<string, string> extra_params = 7;
+    }
+
+    message GatewayNode {
+      map<int32, int32> route_maps = 1;
+      map<string, string> gateway_params = 2;
+      string asset_prefix = 3;
+      int32 package_serial = 4;
+      string asset_code = 5;
+      string owner_code = 6;
+      string serial_no = 7;
+      string registration = 8;
+      string country_code = 9;
+      string asset_type_code = 10;
+      repeated int32 qos_ids = 11;
+      repeated int32 route_ids = 12;
+      int64 primary_number = 13;
+      int64 card_id = 14;
+      string card_module = 15;
+      int64 subscriber_id = 16;
+      int32 auth_service_id = 17;
+      string billing_status = 18;
+      string customer_id = 19;
+      string account_ref = 20;
+      int32 rate_plan = 21;
+      string reseller = 22;
+      map<string, string> extra_params = 23;
+    }
+
+    string equipment_type = 1;
+    AuthNode auth_node = 2;
+    GatewayNode gateway_node = 4;
+  }
+
+  string request_hash = 1;
+  Action action = 2;
+  repeated Equipment equipments = 3;
+  Version message_version = 4;
+  map<string, string> extra_params = 5;
+}
